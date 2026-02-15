@@ -1,0 +1,101 @@
+<!--Programe um jogo para PC de luta onde você pega personagens que tem que se completar como assim 1 hp 2 dano cria um 2 hp 1 dano hp e dano tem que ir até o número 10 só em um godigo html nada de separar em partes--><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jogo de Luta - Equilíbrio 10</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:#fff;
+    text-align:center;
+}
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+#arena{
+    margin-top:20px;
+    padding:20px;
+    border:2px solid #fff;
+}
+.personagem{
+    margin:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>⚔️ Arena Equilíbrio 10 ⚔️</h1>
+<p>Escolha seu personagem (HP + DANO = 10)</p>
+
+<div id="selecionar"></div>
+
+<div id="arena" style="display:none;">
+    <div class="personagem">
+        <h2>Você</h2>
+        <p id="playerStats"></p>
+    </div>
+    <div class="personagem">
+        <h2>Inimigo</h2>
+        <p id="enemyStats"></p>
+    </div>
+    <button onclick="atacar()">Atacar</button>
+    <h3 id="mensagem"></h3>
+</div>
+
+<script>
+let personagens = [];
+let player = {};
+let enemy = {};
+
+for(let i=1;i<=10;i++){
+    personagens.push({hp:i, dano:10-i});
+}
+
+let selecionarDiv = document.getElementById("selecionar");
+
+personagens.forEach((p,index)=>{
+    let btn = document.createElement("button");
+    btn.innerText = "HP "+p.hp+" / Dano "+p.dano;
+    btn.onclick = function(){ selecionar(index); }
+    selecionarDiv.appendChild(btn);
+});
+
+function selecionar(index){
+    player = JSON.parse(JSON.stringify(personagens[index]));
+    let randomIndex = Math.floor(Math.random()*personagens.length);
+    enemy = JSON.parse(JSON.stringify(personagens[randomIndex]));
+
+    document.getElementById("arena").style.display="block";
+    atualizarTela();
+}
+
+function atualizarTela(){
+    document.getElementById("playerStats").innerText =
+        "HP: "+player.hp+" | Dano: "+player.dano;
+
+    document.getElementById("enemyStats").innerText =
+        "HP: "+enemy.hp+" | Dano: "+enemy.dano;
+}
+
+function atacar(){
+    enemy.hp -= player.dano;
+    if(enemy.hp <= 0){
+        document.getElementById("mensagem").innerText = "🔥 Você venceu!";
+        return;
+    }
+
+    player.hp -= enemy.dano;
+    if(player.hp <= 0){
+        document.getElementById("mensagem").innerText = "💀 Você perdeu!";
+        return;
+    }
+
+    atualizarTela();
+}
+</script>
+
+</body>
+  </html>
